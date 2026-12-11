@@ -24,6 +24,30 @@
           "value": "本题询问第三个候选态是否在对应边缘态参数区域的每一点都达到双 qutrit 负性的最优上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Weak spectral inequalities preserve ties and allowed zero eigenvalues. Equality in the sum order remains admissible, and equality of the two middle eigenvalues is outside the strict third branch.",
+        "correspondence": {
+          "conclusion": "For every admissible tuple the third candidate is a density matrix with the two marginals, and its negativity bounds that of every density matrix with the same marginals.",
+          "correspondence": "The partial traces of the specified rank-one-plus-diagonal support force both weights and the squared amplitudes. This recovers the intended candidate despite the repeated index in equation (29) and the two-one Kraus coefficient in Appendix A.",
+          "definitions": "The target defines the two diagonal marginals, both partial traces, density, second-factor partial transpose, negativity via the unitary variational characterization of the trace norm, and the explicit third candidate.",
+          "hypotheses": "Four real parameters give weakly decreasing nonnegative spectra with trace one, with the second marginal lower in the specified sum order and the first marginal strictly lower in middle eigenvalue.",
+          "reviewer": "site-review-Maa6F68_CTfBbTQ3CG_HtVp5sLq97CI_nSELNP88J44",
+          "scope": "The audit covers the independent branch for equation (29). Equation (27) is a different catalogued branch with a formal disproof. The rank restriction in the numerical experiment is specific to that experiment.",
+          "source_statement": "The final paragraph of Section IV of arXiv 1904.07650v2 conjectures that the three candidates maximize negativity. Section III.A, equation (29), and the last example of Section IV and Figure 4 identify the third branch."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its mathematical reading uses finite-dimensional matrix algebra and the unitary characterization of the trace norm. The source is the original five-author paper.",
+        "domains": "The domain is four real spectral parameters and all nine by nine complex matrices on the ordered two-qutrit product basis, restricted to the joint density matrices with the exact two marginals.",
+        "evidence": {
+          "audit_sha256": "6462d3a61fcc67061d4d8ea70d11be02028c4e992796064df7d415544419dede",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e479c6d40f2644b371d2d39bc22c39a1aac830176bc89e084db78c4aa0522715"
+        },
+        "nonvacuity": "Use one quarter and one fifth for the first marginal and three tenths and one tenth for the second. The candidate and the product of the marginals both give feasible joint density matrices.",
+        "preparer": "site-publication-5fab1c4bc08074a8e4407765bacae51486c74120",
+        "reviewer": "site-review-Maa6F68_CTfBbTQ3CG_HtVp5sLq97CI_nSELNP88J44",
+        "source_sha256": "ab560e4ab277579df437113a79f60dabc7ba30973cdc332a41c9a8c51ecffb66",
+        "target_digest": "28306634b15032f02bc58a2792cc2311b2c4f0832b85006bab0fbecb3120fdcf"
+      },
       "source": {
         "authors": [
           "Giuseppe Baio",
@@ -38,7 +62,7 @@
         "revision": "5fab1c4bc08074a8e4407765bacae51486c74120",
         "sha256": "ab560e4ab277579df437113a79f60dabc7ba30973cdc332a41c9a8c51ecffb66"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28306634b15032f02bc58a2792cc2311b2c4f0832b85006bab0fbecb3120fdcf"
     }
   }

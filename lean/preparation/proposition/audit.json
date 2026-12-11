@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sum condition and both spectral chains are weak. Middle-eigenvalue equality across the two marginals is excluded by equation (29).",
+      "clause": "ordered-third-branch",
+      "conclusion": "Each quadruple satisfying these conditions triggers the candidate feasibility and joint-state comparison obligations.",
+      "definitions": "The first two chains order each three-entry, trace-one diagonal spectrum from its largest entry to its smallest.",
+      "dependencies": "Equation (24) determines the spectral order. Section III.A gives the orientation of the sum, and the text after equation (29) supplies the strict inequality.",
+      "hypotheses": "The sum of the two smallest eigenvalues of the second marginal is at most the corresponding sum for the first. The middle eigenvalue of the first is strictly smaller.",
+      "nonvacuity": "Section IV uses middle eigenvalues one quarter and three tenths. Choosing the smallest eigenvalues one fifth and one tenth, respectively, satisfies both chains and the sum condition.",
+      "quantifiers": "The outer universal quantifier binds four real spectral parameters and uses all eight displayed inequalities as antecedents.",
+      "scope_and_credit": "Baio and coauthors give this region for their third candidate. The comparison ranges over its entire region, including points outside the slice in Figure 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied eigenvalues and zero smallest eigenvalues are represented by the same diagonal constructor. The basis indices remain fixed.",
+      "clause": "diagonal-marginals",
+      "conclusion": "The constructor supplies the first and second reduced density matrices in equation (24) with the parameter pairs assigned in that order.",
+      "definitions": "The constructor puts the residual entry at index zero, the first parameter at index one and the second parameter at index two. All off-diagonal entries vanish.",
+      "dependencies": "The constructor uses three basis indices, the real-to-complex inclusion and the diagonal matrix operation.",
+      "hypotheses": "The spectral chains guarantee that all three diagonal entries of each marginal are nonnegative and in decreasing order.",
+      "nonvacuity": "The interior example gives first diagonal entries eleven twentieths, one quarter and one fifth, and second entries three fifths, three tenths and one tenth.",
+      "quantifiers": "The same marginal constructor is applied to each pair of real parameters for every admissible quadruple.",
+      "scope_and_credit": "The two ordered marginal matrices come directly from equation (24) of the original paper by Baio and coauthors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Semidefiniteness admits singular states and arbitrary rank. The test on vectors includes the zero vector and is an equality there.",
+      "clause": "joint-density",
+      "conclusion": "The density predicate implements the trace-one Hermitian positive semidefinite condition in the manuscript.",
+      "definitions": "Equality with the conjugate transpose is Hermiticity. The real part of the displayed quadratic form is nonnegative for all vectors, which gives positive semidefiniteness for Hermitian matrices.",
+      "dependencies": "The quadratic form uses complex conjugation in its first vector factor and sums over both copies of the finite product basis.",
+      "hypotheses": "The trace must equal one, and the two prescribed marginal conditions are imposed on the same joint matrix by feasibility.",
+      "nonvacuity": "For any admissible parameter tuple, the tensor product of the two prescribed marginals is a positive semidefinite, trace-one joint matrix.",
+      "quantifiers": "The comparison variable may be any complex joint matrix, and the quadratic inequality ranges over every complex vector on the product basis.",
+      "scope_and_credit": "The comparison uses the full convex set of fixed-marginal joint states described by Baio and coauthors in Section IV.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sums and equalities are meaningful for any rank, including at degenerate spectra and when one allowed correction weight vanishes.",
+      "clause": "partial-traces",
+      "conclusion": "These two equalities impose the complete marginals in equation (24), entry by entry, including vanishing off-diagonal entries.",
+      "definitions": "Tracing the second factor identifies the second row and column indices and leaves the first factor as output. Tracing the first factor uses the reverse roles.",
+      "dependencies": "The implementation sums complex matrix entries using finite sums with a factor of size three on each side.",
+      "hypotheses": "In the feasibility predicate the second-factor trace equals the first ordered marginal, and the first-factor trace equals the second ordered marginal.",
+      "nonvacuity": "The product of the two trace-one marginals satisfies both equalities because each factor has trace one.",
+      "quantifiers": "For each joint matrix, the partial trace over one factor is an entrywise sum over all three basis indices of that factor.",
+      "scope_and_credit": "The order of the partial traces agrees with the fixed-marginal penalty displayed in equation (36) of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The operation fixes each joint diagonal entry and also applies when the matrix or its partial transpose is singular.",
+      "clause": "second-factor-transpose",
+      "conclusion": "The resulting matrix is the partial transpose on the second factor denoted by the identity tensored with transposition in equation (4).",
+      "definitions": "The first-factor row and column indices stay in their positions while the two second-factor indices are exchanged.",
+      "dependencies": "The formula uses the two projections of a product basis index and the entry function of the joint matrix.",
+      "hypotheses": "The entry operation is defined on every joint matrix and is applied to both the candidate and each competitor.",
+      "nonvacuity": "For a diagonal joint state the partial transpose fixes all entries, so the definition has a concrete instance for each pair of admissible marginals.",
+      "quantifiers": "The entry rule applies to any joint matrix and to every pair of row and column indices in the product basis.",
+      "scope_and_credit": "The original paper uses partial transposition on the second tensor factor in its definition of negativity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero singular values allow completion of singular vectors to orthonormal bases. The same formula applies to singular matrices.",
+      "clause": "trace-norm-negativity",
+      "conclusion": "The supremum therefore supplies the trace norm in equation (4), with one subtracted and the result divided by two.",
+      "definitions": "Finite-dimensional singular value decomposition gives the trace norm as the maximum real trace against a unitary. Alignment with the singular vectors attains the sum of singular values, and the modulus of each unitary diagonal entry is at most one.",
+      "dependencies": "This correspondence uses finite-dimensional trace-norm duality and singular value decomposition. The Lean target writes the real supremum directly.",
+      "hypotheses": "The two identities with the conjugate transpose express unitarity. The same expression for negativity is used on both states being compared.",
+      "nonvacuity": "The identity unitary gives a member of the trace-value set, and the finite sum of singular values bounds the set from above.",
+      "quantifiers": "For each joint matrix the supremum ranges over real traces of its partial transpose multiplied on the left by an arbitrary square unitary.",
+      "scope_and_credit": "Equation (4) belongs to the original source. The unitary variational expression is the representation used by the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the smallest-eigenvalue sums sets the first weight to zero. The second weight remains positive, and a zero smallest eigenvalue of the second marginal is allowed.",
+      "clause": "equation-29-candidate",
+      "conclusion": "The first weight is the difference of the two smallest-eigenvalue sums, as in Appendix A. The second is the difference of the middle eigenvalues, as in equation (29), whose square root fixes the two-one Kraus coefficient.",
+      "definitions": "The outer product uses real nonnegative square roots on the zero-zero, one-one and two-two kets. The two classical additions occur on the two-zero and two-one diagonal entries.",
+      "dependencies": "Equation (29) gives the supports, page five instructs that the partial traces fix the candidate, and Appendix A gives the positive square-root convention.",
+      "hypotheses": "The first and second entries of the first marginal and the last entry of the second fix the squared amplitudes. Subtracting those contributions from the first two entries of the second marginal fixes the correction weights.",
+      "nonvacuity": "With middle and smallest eigenvalues one quarter and one fifth for the first marginal and three tenths and one tenth for the second, each diagonal correction is one twentieth.",
+      "quantifiers": "The candidate is a function of every admissible quadruple and sets each entry using the same three supported amplitudes.",
+      "scope_and_credit": "The candidate belongs to Baio and coauthors. Equation (29) repeats the first lambda index in its first weight. Appendix A prints the difference of the smallest eigenvalues under the square root for the two-one coefficient, where the difference of middle eigenvalues is required.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison permits equality at the candidate and at any other maximizer. Vanishing first correction weight and singular competitors remain within the quantifiers.",
+      "clause": "feasibility-and-global-maximum",
+      "conclusion": "The candidate has the required partial traces and trace one, and the conjectured inequality bounds each competitor by the candidate. The feasibility conjunct makes this upper bound attainable.",
+      "definitions": "Feasibility combines the joint density predicate with matching both prescribed partial traces. The candidate is the third state with the two corrected weights.",
+      "dependencies": "The comparison uses the two partial traces, the explicit candidate and the negativity function. No restriction to the structured family or to the numerical search rank enters the proposition.",
+      "hypotheses": "The weak spectral and sum inequalities and the strict middle-eigenvalue inequality guarantee nonnegative amplitudes and weights. Every competitor must share the same two marginal matrices.",
+      "nonvacuity": "The reductions of the candidate outer product are diagonal and the two additions give precisely the missing diagonal entries. Its trace is the trace of either prescribed marginal, and the positive terms ensure it is itself an admissible competitor.",
+      "quantifiers": "For every admissible quadruple the candidate is feasible and every feasible joint matrix must satisfy the same upper bound.",
+      "scope_and_credit": "The final paragraph of Section IV states the conjecture for the three candidates and Figure 4 studies the third branch. Section III.A proves statements within the chosen family, and the catalogued refutation has the first candidate as its subject.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e479c6d40f2644b371d2d39bc22c39a1aac830176bc89e084db78c4aa0522715",
+  "repository": "lean4human/L4H-20261211-021000-92EB-BaioFixedMarginalNegativityThirdCandidate",
+  "reviewer_operation": "site-review-Maa6F68_CTfBbTQ3CG_HtVp5sLq97CI_nSELNP88J44",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit accounts for the full equation (29) branch from the five-author paper. It checks the spectral order in equation (24), the strict branch condition in equation (29), both reductions of the joint density matrix, the partial transpose and trace norm in equation (4), and all candidate amplitudes and weights against the prescribed marginals and Appendix A. The target requires that this candidate gives an attained upper bound on the full fixed-marginal set, as asked in the final paragraph of Section IV. Figure 4 is evidence for the specified slice of this branch. The proof of extremality and the quasidistillation results have separate conclusions.",
+  "source_digest": "ab560e4ab277579df437113a79f60dabc7ba30973cdc332a41c9a8c51ecffb66",
+  "target_id": "proposition"
+}

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The real parameters satisfy\n$$\n\\begin{aligned}\n0&\\le\\lambda_2\\le\\lambda_1\\le1-\\lambda_1-\\lambda_2,\\\\\n0&\\le\\mu_2\\le\\mu_1\\le1-\\mu_1-\\mu_2,\\\\\n\\mu_1+\\mu_2&\\le\\lambda_1+\\lambda_2,\\qquad \\lambda_1<\\mu_1.\n\\end{aligned}\n$$",
+      "id": "ordered-third-branch",
+      "lean_fragment": "  ∀ (l₁ l₂ m₁ m₂ : ℝ),\n    0 ≤ l₂ → l₂ ≤ l₁ → l₁ ≤ 1 - l₁ - l₂ →\n    0 ≤ m₂ → m₂ ≤ m₁ → m₁ ≤ 1 - m₁ - m₂ →\n    m₁ + m₂ ≤ l₁ + l₂ → l₁ < m₁ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The marginals in the ordered computational bases are\n$$\n\\rho_A=\\operatorname{diag}(1-\\lambda_1-\\lambda_2,\\lambda_1,\\lambda_2),\\qquad\n\\rho_B=\\operatorname{diag}(1-\\mu_1-\\mu_2,\\mu_1,\\mu_2).\n$$",
+      "id": "diagonal-marginals",
+      "lean_fragment": "  let marginal (x₁ x₂ : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=\n    Matrix.diagonal fun i =>\n      if i = 0 then ((1 - x₁ - x₂ : ℝ) : ℂ)\n      else if i = 1 then (x₁ : ℂ)\n      else (x₂ : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, the conjecture is that for every admissible quadruple $(\\lambda_1,\\lambda_2,\\mu_1,\\mu_2)$ and every $9\\times9$ complex Hermitian positive semidefinite matrix $R$ of trace one with $\\operatorname{Tr}_B R=\\rho_A$ and $\\operatorname{Tr}_A R=\\rho_B$,",
+      "id": "joint-density",
+      "lean_fragment": "  let density (R : Joint) : Prop :=\n    Matrix.conjTranspose R = R ∧ Matrix.trace R = 1 ∧\n      ∀ z : Index → ℂ, 0 ≤ (Finset.sum Finset.univ fun i : Index =>\n        Finset.sum Finset.univ fun j : Index => star (z i) * R i j * z j).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More precisely, the conjecture is that for every admissible quadruple $(\\lambda_1,\\lambda_2,\\mu_1,\\mu_2)$ and every $9\\times9$ complex Hermitian positive semidefinite matrix $R$ of trace one with $\\operatorname{Tr}_B R=\\rho_A$ and $\\operatorname{Tr}_A R=\\rho_B$,",
+      "id": "partial-traces",
+      "lean_fragment": "  let traceB (R : Joint) : Matrix (Fin 3) (Fin 3) ℂ :=\n    Matrix.of fun a c => Finset.sum Finset.univ fun b : Fin 3 => R (a, b) (c, b)\n  let traceA (R : Joint) : Matrix (Fin 3) (Fin 3) ℂ :=\n    Matrix.of fun b d => Finset.sum Finset.univ fun a : Fin 3 => R (a, b) (a, d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\Gamma_B$ denotes partial transposition on the second qutrit, given in the computational basis by $(X^{\\Gamma_B})_{ab,cd}=X_{ad,cb}$, and $\\lVert\\cdot\\rVert_1$ is the trace norm.",
+      "id": "second-factor-transpose",
+      "lean_fragment": "  let partialTranspose (R : Joint) : Joint :=\n    Matrix.of fun i j => R (i.1, j.2) (j.1, i.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nN(R)\\le N(\\sigma),\n\\qquad N(X)=\\frac{\\lVert X^{\\Gamma_B}\\rVert_1-1}{2}.\n$$\nHere $\\Gamma_B$ denotes partial transposition on the second qutrit, given in the computational basis by $(X^{\\Gamma_B})_{ab,cd}=X_{ad,cb}$, and $\\lVert\\cdot\\rVert_1$ is the trace norm.",
+      "id": "trace-norm-negativity",
+      "lean_fragment": "  let negativity (R : Joint) : ℝ :=\n    (sSup {t : ℝ | ∃ U : Joint,\n      Matrix.conjTranspose U * U = 1 ∧ U * Matrix.conjTranspose U = 1 ∧\n        t = (Matrix.trace (U * partialTranspose R)).re} - 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\lvert ab\\rangle$ for a product basis vector with $a,b\\in\\{0,1,2\\}$. The candidate is\n$$\n\\begin{aligned}\n\\lvert v\\rangle\n  &=\\sqrt{1-\\lambda_1-\\lambda_2}\\lvert 00\\rangle\n    +\\sqrt{\\lambda_1}\\lvert 11\\rangle+\\sqrt{\\mu_2}\\lvert 22\\rangle,\\\\\n\\sigma\n  &=\\lvert v\\rangle\\langle v\\rvert+p_{20}\\lvert 20\\rangle\\langle 20\\rvert\n     +p_{21}\\lvert 21\\rangle\\langle 21\\rvert,\\\\\np_{20}&=\\lambda_1+\\lambda_2-(\\mu_1+\\mu_2),\\qquad\np_{21}=\\mu_1-\\lambda_1.\n\\end{aligned}\n$$\nThe prescribed partial traces uniquely fix the two weights and the squared amplitudes in this rank-one component. The first weight corrects a repeated index in equation (29). The second weight agrees with equation (29) and corrects the coefficient of the matrix unit for the transition from one to two in Appendix A. These weights and amplitudes make $\\sigma$ a density matrix with marginals $\\rho_A$ and $\\rho_B$.",
+      "id": "equation-29-candidate",
+      "lean_fragment": "  let candidate (l₁ l₂ m₁ m₂ : ℝ) : Joint :=\n    let amplitude (i : Index) : ℂ :=\n      if i = (0, 0) then (Real.sqrt (1 - l₁ - l₂) : ℂ)\n      else if i = (1, 1) then (Real.sqrt l₁ : ℂ)\n      else if i = (2, 2) then (Real.sqrt m₂ : ℂ)\n      else 0\n    let correction : Joint :=\n      Matrix.diagonal fun i =>\n        if i = (2, 0) then ((l₁ + l₂ - (m₁ + m₂) : ℝ) : ℂ)\n        else if i = (2, 1) then ((m₁ - l₁ : ℝ) : ℂ)\n        else 0\n    (Matrix.of fun i j => amplitude i * star (amplitude j)) + correction",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the parameter region below, does the third candidate $\\sigma$ of Baio et al. maximize negativity among all two-qutrit density matrices with the prescribed marginals?\n\nMore precisely, the conjecture is that for every admissible quadruple $(\\lambda_1,\\lambda_2,\\mu_1,\\mu_2)$ and every $9\\times9$ complex Hermitian positive semidefinite matrix $R$ of trace one with $\\operatorname{Tr}_B R=\\rho_A$ and $\\operatorname{Tr}_A R=\\rho_B$,\n$$\nN(R)\\le N(\\sigma),\n\\qquad N(X)=\\frac{\\lVert X^{\\Gamma_B}\\rVert_1-1}{2}.\n$$",
+      "id": "feasibility-and-global-maximum",
+      "lean_fragment": "    let feasible (R : Joint) : Prop :=\n      density R ∧ traceB R = marginal l₁ l₂ ∧ traceA R = marginal m₁ m₂\n    let σ := candidate l₁ l₂ m₁ m₂\n    feasible σ ∧ ∀ R : Joint, feasible R → negativity R ≤ negativity σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5fab1c4bc08074a8e4407765bacae51486c74120",
+  "reading": {
+    "en": {
+      "contribution": "The target states the candidate’s feasibility and compares it with every joint density matrix of the same marginals. It uses the two corrected weights determined by the prescribed partial traces.",
+      "credit": "Giuseppe Baio, Dariusz Chruściński, Paweł Horodecki, Antonino Messina, and Gniewomir Sarbicki proposed the candidate and the conjecture and reported numerical evidence in 2019.",
+      "motivation": "Knowing both reduced density matrices gives only local information about a two-qutrit state. This conjecture asks whether a single explicit construction attains the greatest negativity at every point in the third candidate’s region.",
+      "statement": "In the parameter region below, does the third candidate $\\sigma$ of Baio et al. maximize negativity among all two-qutrit density matrices with the prescribed marginals?\n\nMore precisely, the conjecture is that for every admissible quadruple $(\\lambda_1,\\lambda_2,\\mu_1,\\mu_2)$ and every $9\\times9$ complex Hermitian positive semidefinite matrix $R$ of trace one with $\\operatorname{Tr}_B R=\\rho_A$ and $\\operatorname{Tr}_A R=\\rho_B$,\n$$\nN(R)\\le N(\\sigma),\n\\qquad N(X)=\\frac{\\lVert X^{\\Gamma_B}\\rVert_1-1}{2}.\n$$\nHere $\\Gamma_B$ denotes partial transposition on the second qutrit, given in the computational basis by $(X^{\\Gamma_B})_{ab,cd}=X_{ad,cb}$, and $\\lVert\\cdot\\rVert_1$ is the trace norm.",
+      "title": "Baio et al.’s fixed-marginal negativity conjecture for the third two-qutrit candidate"
+    },
+    "zh": {
+      "contribution": "形式化同时要求候选态满足两个指定的偏迹条件，并将它的负性与同边缘态的所有联合密度矩阵比较。候选态的两个补项权重采用由指定偏迹确定的数值。",
+      "credit": "Giuseppe Baio、Dariusz Chruściński、Paweł Horodecki、Antonino Messina 和 Gniewomir Sarbicki 于 2019 年提出候选态和猜想，并报告了数值证据。",
+      "motivation": "两个约化密度矩阵给出了双三能级系统的局部信息。猜想询问在第三个候选态对应的参数域内，能否用同一个显式构造在每一组边缘态下达到最大负性。",
+      "statement": "在下列参数区域内，Baio 等人给出的第三个候选态 $\\sigma$ 是否在所有具有指定边缘态的双 qutrit 密度矩阵中达到最大负性？\n\n猜想的完整量词如下。对每一组满足条件的 $(\\lambda_1,\\lambda_2,\\mu_1,\\mu_2)$，以及每个迹为一、满足 $\\operatorname{Tr}_B R=\\rho_A$ 和 $\\operatorname{Tr}_A R=\\rho_B$ 的 $9\\times9$ 复 Hermitian 半正定矩阵 $R$，都有\n$$\nN(R)\\le N(\\sigma),\n\\qquad N(X)=\\frac{\\lVert X^{\\Gamma_B}\\rVert_1-1}{2}.\n$$\n其中 $\\Gamma_B$ 表示对第二个 qutrit 作偏转置，在计算基下满足 $(X^{\\Gamma_B})_{ab,cd}=X_{ad,cb}$，$\\lVert\\cdot\\rVert_1$ 表示迹范数。",
+      "title": "Baio 等人关于双 qutrit 第三个候选态的固定边缘负性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-021000-92EB-BaioFixedMarginalNegativityThirdCandidate",
+  "review_scope": {
+    "boundary_cases": "Weak spectral inequalities preserve ties and allowed zero eigenvalues. Equality in the sum order remains admissible, and equality of the two middle eigenvalues is outside the strict third branch.",
+    "correspondence": {
+      "conclusion": "For every admissible tuple the third candidate is a density matrix with the two marginals, and its negativity bounds that of every density matrix with the same marginals.",
+      "correspondence": "The partial traces of the specified rank-one-plus-diagonal support force both weights and the squared amplitudes. This recovers the intended candidate despite the repeated index in equation (29) and the two-one Kraus coefficient in Appendix A.",
+      "definitions": "The target defines the two diagonal marginals, both partial traces, density, second-factor partial transpose, negativity via the unitary variational characterization of the trace norm, and the explicit third candidate.",
+      "hypotheses": "Four real parameters give weakly decreasing nonnegative spectra with trace one, with the second marginal lower in the specified sum order and the first marginal strictly lower in middle eigenvalue.",
+      "reviewer": "site-review-Maa6F68_CTfBbTQ3CG_HtVp5sLq97CI_nSELNP88J44",
+      "scope": "The audit covers the independent branch for equation (29). Equation (27) is a different catalogued branch with a formal disproof. The rank restriction in the numerical experiment is specific to that experiment.",
+      "source_statement": "The final paragraph of Section IV of arXiv 1904.07650v2 conjectures that the three candidates maximize negativity. Section III.A, equation (29), and the last example of Section IV and Figure 4 identify the third branch."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its mathematical reading uses finite-dimensional matrix algebra and the unitary characterization of the trace norm. The source is the original five-author paper.",
+    "domains": "The domain is four real spectral parameters and all nine by nine complex matrices on the ordered two-qutrit product basis, restricted to the joint density matrices with the exact two marginals.",
+    "nonvacuity": "Use one quarter and one fifth for the first marginal and three tenths and one tenth for the second. The candidate and the product of the marginals both give feasible joint density matrices.",
+    "preparer": "site-publication-5fab1c4bc08074a8e4407765bacae51486c74120",
+    "reviewer": "site-review-Maa6F68_CTfBbTQ3CG_HtVp5sLq97CI_nSELNP88J44",
+    "source_sha256": "ab560e4ab277579df437113a79f60dabc7ba30973cdc332a41c9a8c51ecffb66",
+    "target_digest": "28306634b15032f02bc58a2792cc2311b2c4f0832b85006bab0fbecb3120fdcf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giuseppe Baio",
+      "Dariusz Chruściński",
+      "Paweł Horodecki",
+      "Antonino Messina",
+      "Gniewomir Sarbicki"
+    ],
+    "locator": "Section IV, final paragraph and Figure 4, pp. 6–7. Section III.A, equations (24) and (29), pp. 4–5, with the Kraus operators for the third candidate at the end of Appendix A, p. 8. Equation (4), p. 1, defines negativity.",
+    "path": "README.md",
+    "prior_credit": "Baio, Chruściński, Horodecki, Messina, and Sarbicki proposed the third candidate and reported numerical evidence for it. The existing catalog refutation concerns their first candidate.",
+    "revision": "5fab1c4bc08074a8e4407765bacae51486c74120",
+    "sha256": "ab560e4ab277579df437113a79f60dabc7ba30973cdc332a41c9a8c51ecffb66"
+  },
+  "source_digest": "ab560e4ab277579df437113a79f60dabc7ba30973cdc332a41c9a8c51ecffb66",
+  "sources": {
+    "README.md": {
+      "sha256": "ab560e4ab277579df437113a79f60dabc7ba30973cdc332a41c9a8c51ecffb66"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Index := Fin 3 × Fin 3\n  let Joint := Matrix Index Index ℂ\n  let marginal (x₁ x₂ : ℝ) : Matrix (Fin 3) (Fin 3) ℂ :=\n    Matrix.diagonal fun i =>\n      if i = 0 then ((1 - x₁ - x₂ : ℝ) : ℂ)\n      else if i = 1 then (x₁ : ℂ)\n      else (x₂ : ℂ)\n  let traceB (R : Joint) : Matrix (Fin 3) (Fin 3) ℂ :=\n    Matrix.of fun a c => Finset.sum Finset.univ fun b : Fin 3 => R (a, b) (c, b)\n  let traceA (R : Joint) : Matrix (Fin 3) (Fin 3) ℂ :=\n    Matrix.of fun b d => Finset.sum Finset.univ fun a : Fin 3 => R (a, b) (a, d)\n  let partialTranspose (R : Joint) : Joint :=\n    Matrix.of fun i j => R (i.1, j.2) (j.1, i.2)\n  let negativity (R : Joint) : ℝ :=\n    (sSup {t : ℝ | ∃ U : Joint,\n      Matrix.conjTranspose U * U = 1 ∧ U * Matrix.conjTranspose U = 1 ∧\n        t = (Matrix.trace (U * partialTranspose R)).re} - 1) / 2\n  let density (R : Joint) : Prop :=\n    Matrix.conjTranspose R = R ∧ Matrix.trace R = 1 ∧\n      ∀ z : Index → ℂ, 0 ≤ (Finset.sum Finset.univ fun i : Index =>\n        Finset.sum Finset.univ fun j : Index => star (z i) * R i j * z j).re\n  let candidate (l₁ l₂ m₁ m₂ : ℝ) : Joint :=\n    let amplitude (i : Index) : ℂ :=\n      if i = (0, 0) then (Real.sqrt (1 - l₁ - l₂) : ℂ)\n      else if i = (1, 1) then (Real.sqrt l₁ : ℂ)\n      else if i = (2, 2) then (Real.sqrt m₂ : ℂ)\n      else 0\n    let correction : Joint :=\n      Matrix.diagonal fun i =>\n        if i = (2, 0) then ((l₁ + l₂ - (m₁ + m₂) : ℝ) : ℂ)\n        else if i = (2, 1) then ((m₁ - l₁ : ℝ) : ℂ)\n        else 0\n    (Matrix.of fun i j => amplitude i * star (amplitude j)) + correction\n  ∀ (l₁ l₂ m₁ m₂ : ℝ),\n    0 ≤ l₂ → l₂ ≤ l₁ → l₁ ≤ 1 - l₁ - l₂ →\n    0 ≤ m₂ → m₂ ≤ m₁ → m₁ ≤ 1 - m₁ - m₂ →\n    m₁ + m₂ ≤ l₁ + l₂ → l₁ < m₁ →\n    let feasible (R : Joint) : Prop :=\n      density R ∧ traceB R = marginal l₁ l₂ ∧ traceA R = marginal m₁ m₂\n    let σ := candidate l₁ l₂ m₁ m₂\n    feasible σ ∧ ∀ R : Joint, feasible R → negativity R ≤ negativity σ\n",
+    "state": "preparing",
+    "target_digest": "28306634b15032f02bc58a2792cc2311b2c4f0832b85006bab0fbecb3120fdcf"
+  },
+  "target_id": "proposition"
+}
