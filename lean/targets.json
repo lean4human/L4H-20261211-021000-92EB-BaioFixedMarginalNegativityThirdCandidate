@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-021000-92EB-BaioFixedMarginalNegativityThirdCandidate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the parameter region below, does the third candidate $\\sigma$ of Baio et al. maximize negativity among all two-qutrit density matrices with the prescribed marginals?\n\nMore precisely, the conjecture is that for every admissible quadruple $(\\lambda_1,\\lambda_2,\\mu_1,\\mu_2)$ and every $9\\times9$ complex Hermitian positive semidefinite matrix $R$ of trace one with $\\operatorname{Tr}_B R=\\rho_A$ and $\\operatorname{Tr}_A R=\\rho_B$,\n$$\nN(R)\\le N(\\sigma),\n\\qquad N(X)=\\frac{\\lVert X^{\\Gamma_B}\\rVert_1-1}{2}.\n$$\nHere $\\Gamma_B$ denotes partial transposition on the second qutrit, given in the computational basis by $(X^{\\Gamma_B})_{ab,cd}=X_{ad,cb}$, and $\\lVert\\cdot\\rVert_1$ is the trace norm.",
+          "title": "Baio et al.’s fixed-marginal negativity conjecture for the third two-qutrit candidate",
+          "value": "This question asks whether the third candidate attains the sharp negativity bound for its entire region of prescribed two-qutrit marginals."
+        },
+        "zh": {
+          "statement": "在下列参数区域内，Baio 等人给出的第三个候选态 $\\sigma$ 是否在所有具有指定边缘态的双 qutrit 密度矩阵中达到最大负性？\n\n猜想的完整量词如下。对每一组满足条件的 $(\\lambda_1,\\lambda_2,\\mu_1,\\mu_2)$，以及每个迹为一、满足 $\\operatorname{Tr}_B R=\\rho_A$ 和 $\\operatorname{Tr}_A R=\\rho_B$ 的 $9\\times9$ 复 Hermitian 半正定矩阵 $R$，都有\n$$\nN(R)\\le N(\\sigma),\n\\qquad N(X)=\\frac{\\lVert X^{\\Gamma_B}\\rVert_1-1}{2}.\n$$\n其中 $\\Gamma_B$ 表示对第二个 qutrit 作偏转置，在计算基下满足 $(X^{\\Gamma_B})_{ab,cd}=X_{ad,cb}$，$\\lVert\\cdot\\rVert_1$ 表示迹范数。",
+          "title": "Baio 等人关于双 qutrit 第三个候选态的固定边缘负性猜想",
+          "value": "本题询问第三个候选态是否在对应边缘态参数区域的每一点都达到双 qutrit 负性的最优上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giuseppe Baio",
+          "Dariusz Chruściński",
+          "Paweł Horodecki",
+          "Antonino Messina",
+          "Gniewomir Sarbicki"
+        ],
+        "locator": "Section IV, final paragraph and Figure 4, pp. 6–7. Section III.A, equations (24) and (29), pp. 4–5, with the Kraus operators for the third candidate at the end of Appendix A, p. 8. Equation (4), p. 1, defines negativity.",
+        "path": "README.md",
+        "prior_credit": "Baio, Chruściński, Horodecki, Messina, and Sarbicki proposed the third candidate and reported numerical evidence for it. The existing catalog refutation concerns their first candidate.",
+        "revision": "5fab1c4bc08074a8e4407765bacae51486c74120",
+        "sha256": "ab560e4ab277579df437113a79f60dabc7ba30973cdc332a41c9a8c51ecffb66"
+      },
+      "state": "preparing",
+      "target_digest": "28306634b15032f02bc58a2792cc2311b2c4f0832b85006bab0fbecb3120fdcf"
+    }
+  }
 }
